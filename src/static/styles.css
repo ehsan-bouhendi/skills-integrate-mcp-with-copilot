@@ -234,21 +234,24 @@ header {
 }
 
 .modal {
-  position: fixed;
-  inset: 0;
+  width: min(90vw, 360px);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+}
+
+.modal::backdrop {
   background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
 }
 
 .modal-content {
   background: white;
   padding: 20px;
   border-radius: 5px;
-  width: 90%;
-  max-width: 360px;
+  width: 100%;
 }
 
 .modal-content h3 {

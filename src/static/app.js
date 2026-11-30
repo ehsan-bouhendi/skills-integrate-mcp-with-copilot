@@ -216,13 +216,17 @@ document.addEventListener("DOMContentLoaded", () => {
   loginBtn.addEventListener("click", () => {
     userDropdown.classList.add("hidden");
     loginError.classList.add("hidden");
-    loginModal.classList.remove("hidden");
+    loginModal.showModal();
     document.getElementById("username").focus();
   });
 
   document.getElementById("login-cancel").addEventListener("click", () => {
-    loginModal.classList.add("hidden");
+    loginModal.close();
+  });
+
+  loginModal.addEventListener("close", () => {
     loginForm.reset();
+    userIcon.focus();
   });
 
   loginForm.addEventListener("submit", async (event) => {
@@ -249,8 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
       authUser = result.username;
       sessionStorage.setItem("authToken", authToken);
       sessionStorage.setItem("authUser", authUser);
-      loginModal.classList.add("hidden");
-      loginForm.reset();
+      loginModal.close();
       updateAuthUI();
       fetchActivities();
     } catch (error) {

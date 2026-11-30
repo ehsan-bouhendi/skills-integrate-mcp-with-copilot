@@ -20,9 +20,9 @@
       <h2>Extracurricular Activities</h2>
     </header>
 
-    <div id="login-modal" class="modal hidden">
+    <dialog id="login-modal" class="modal" aria-labelledby="login-title">
       <div class="modal-content">
-        <h3>Teacher Login</h3>
+        <h3 id="login-title">Teacher Login</h3>
         <form id="login-form">
           <div class="form-group">
             <label for="username">Username:</label>
@@ -39,7 +39,7 @@
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
 
     <main>
       <section id="activities-container">
